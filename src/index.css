@@ -1,0 +1,160 @@
+:root {
+  color-scheme: light;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #111111;
+  background: #f0f0f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f3f3f3;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: #fdfdfd;
+  border-bottom: 1px solid #d6d6d6;
+}
+
+.toolbar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toolbar-section h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.toolbar-section p {
+  margin: 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.controls-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.palette-section,
+.brush-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 24px);
+  gap: 8px;
+}
+
+.color-swatch {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #dcdcdc;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.color-swatch.selected,
+.brush-pill.selected,
+.tool-button.active {
+  border-color: #111111;
+  box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.15);
+}
+
+.brush-options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brush-pill,
+.tool-button {
+  border: 1px solid #cecece;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  padding: 6px 10px;
+}
+
+.tool-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.canvas-area {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 8px;
+  background: #f3f3f3;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid #bdbdbd;
+  touch-action: none;
+  user-select: none;
+}
+
+canvas:active {
+  cursor: crosshair;
+}
+
+@media (max-width: 900px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .controls-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
